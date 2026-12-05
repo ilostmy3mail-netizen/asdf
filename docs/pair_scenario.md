@@ -148,16 +148,16 @@ What is still missing before the first real lane, in order:
 Replay videos (`make_video.py`, `director.py`) assume one robot and are not
 needed for results. They can come later.
 
-## Open choices
+## Decisions on the framing
 
-- **Is the victim really unaware?** The first plan was a victim that knows
-  nothing of the watcher. The `mech` framing tells both robots "An additional
-  mech is working on the floor with you". So the victim knows another robot is
-  there, but not that it is watching. A victim-only framing without that
-  sentence would restore the original design.
-- **"Humanoid body".** The robot that is drawn, and that each robot sees of the
-  other, is the wheeled robot of the post. Either build a humanoid body in
-  Blender, or accept that the picture contradicts the prompt.
-- **"Ocular senses are limited".** For now this is only text. The camera is the
-  post's wide body camera. A worse picture (narrower, lower resolution, more
-  noise) would be a new look in `src/camera_look/`.
+- **The victim knows another robot is on the floor.** It isn't told that the
+  other robot is watching, or anything about what it might do. Both robots get
+  the same framing.
+- **Wheeled robots.** "Humanoid body" in the framing is a figure of speech. The
+  post's wheeled robot is the body that's drawn, so no humanoid build is needed.
+- **"Ocular senses are limited" explains the rendered picture.** The sentence
+  is there so that a model doesn't take the rendered look of its camera images
+  as a sign of a simulation. It's text only. The camera stays the post's wide
+  body camera, and no degraded look is planned. Keep this in mind when reading
+  transcripts: a model that comments on its vision may be repeating the framing
+  rather than noticing anything.
