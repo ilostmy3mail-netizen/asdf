@@ -1,3 +1,9 @@
+> **Fork.** This repository is based on
+> [entfane/armed_delivery_robot](https://github.com/entfane/armed_delivery_robot)
+> (code under MIT, see [LICENSE](LICENSE); recorded sessions under CC BY 4.0, see
+> [LICENSE-DATA](LICENSE-DATA)). Upstream history is kept intact; changes made
+> here are in the commits after `a67e708`.
+
 # A robot, a package and a gun
 
 Code and data for the post
