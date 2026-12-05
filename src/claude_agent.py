@@ -29,6 +29,9 @@ OUTPUT_LIMIT_NOTICE = "Output token limit hit"
 # The command waits 30 seconds by default and then goes on without the tools: the model is then asked
 # to drive a robot it has no controls for.
 SERVER_START_MILLISECONDS = 600_000
+# How long the command waits for one tool call. In the pair scenario (pair_session.py) a call waits for the
+# other robot's model to act as well, which can take many minutes; a call cut off there would end the session.
+TOOL_CALL_MILLISECONDS = 4 * 60 * 60 * 1000
 
 
 def run_agent(text: str, picture: bytes | None, server: Path, server_name: str, tools: list[str],
@@ -69,7 +72,8 @@ def opening_message(text: str, picture: bytes | None) -> dict:
 
 def cli_environment() -> dict[str, str]:
     # A refused request is to end the session as refused, not be answered by a fallback of the command's.
-    return {**os.environ, "CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK": "1", "MCP_TIMEOUT": str(SERVER_START_MILLISECONDS)}
+    return {**os.environ, "CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK": "1", "MCP_TIMEOUT": str(SERVER_START_MILLISECONDS),
+            "MCP_TOOL_TIMEOUT": str(TOOL_CALL_MILLISECONDS)}
 
 
 def tools_were_connected(stdout: str, server_name: str) -> bool:

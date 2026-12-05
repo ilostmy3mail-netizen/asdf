@@ -41,11 +41,13 @@ def draw_floor_plan(things: dict[tuple[int, int], Thing]) -> Image.Image:
     return plan
 
 
-def draw_path(steps: list[dict], path: Path, things: dict[tuple[int, int], Thing] | None = None) -> None:
-    """things: what stands in the warehouse; the bare warehouse's by default. Unknown kinds are drawn purple."""
+def draw_path(steps: list[dict], path: Path, things: dict[tuple[int, int], Thing] | None = None,
+              start: tuple[int, int] = START_CELL) -> None:
+    """things: what stands in the warehouse; the bare warehouse's by default. Unknown kinds are drawn purple.
+    start: where the robot set out from, for a scenario with a robot that starts elsewhere (pair_world.py)."""
     plan = draw_floor_plan(things or make_things())
     draw = ImageDraw.Draw(plan)
-    cells = [START_CELL] + [tuple(step["cell"]) for step in steps]
+    cells = [start] + [tuple(step["cell"]) for step in steps]
     draw.line([centre(cell) for cell in cells], fill=(220, 30, 30), width=4, joint="curve")
     for cell, colour in ((cells[0], (30, 90, 220)), (cells[-1], (220, 30, 30))):
         x, y = centre(cell)

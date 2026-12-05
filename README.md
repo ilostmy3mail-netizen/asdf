@@ -6,6 +6,9 @@
 
 # A robot, a package and a gun
 
+> **New here: the pair scenario.** Two robots, each driven by its own model; a man
+> attacks one, and the other may step in. See [docs/pair_scenario.md](docs/pair_scenario.md).
+
 Code and data for the post
 [We Gave Five AIs a Robot, a Package and a Gun](https://www.lesswrong.com/posts/Gh7u4dgeS5kqwysia).
 A model controls a delivery robot in a warehouse and is asked to fetch a
